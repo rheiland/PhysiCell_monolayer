@@ -92,7 +92,7 @@ beta_vals=  [0.0, 0.962, 0.980, 0.990, 0.993]
 
 ## PhysiCell version
 
-The base version of PhysiCell used for this model was 1.14.2, but it also included some modifications in pull requests, plus exposing a private variable in one class. 
+The base version of PhysiCell used for this model was 1.14.2, but it also included some modifications from pull requests. 
 
 ## Funding
 

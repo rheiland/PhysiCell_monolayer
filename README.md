@@ -44,7 +44,11 @@ $ python analysis/plot_11cells_csv.py pc_plot_11cells.csv
 We also added 5 additional cells to each end of the 11 cells, for a total of 21 cells, and compared the relaxation mechanics, of both the inner 11 cells and the outer 21, with other modeling frameworks.
 
 ```
-(base) M1P~/git/PhysiCell_monolayer$ python analysis/plot_21cells_crop.py 1440
+$ make load PROJ=cells21_final
+$ make 
+$ project  
+
+$ python analysis/plot_21cells_crop.py 1440
 (generates pc_plot_21cells_width.csv)
 ```
 <img src="images/physicell_relax21.png" width=400/>
@@ -54,6 +58,12 @@ We also added 5 additional cells to each end of the 11 cells, for a total of 21 
 <hr>
 
 ## Replicates for 1000 cells with no contact inhibition
+
+```
+$ make load PROJ=cells_1000_final
+$ make 
+$ project  
+```
 
 Terminology:
 * gamma - fraction of a cell's surface that is free (not overlapping with neighbor cells)
@@ -72,6 +82,12 @@ For this part of the project, we ran 100 replicates of a growing monolayer, with
 
 
 ## 10000 cells with contact inhibition
+
+```
+$ make load PROJ=cells_10K
+$ make 
+$ project  
+```
 
 <img src="images/zoom_10K_f_i_max_inhibition.png" width="500" />
 

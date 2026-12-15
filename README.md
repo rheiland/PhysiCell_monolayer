@@ -16,7 +16,9 @@ This repository provides a PhysiCell model and simulation results for a growing 
 
 ### 11 and 21 cells, simple relaxation
 
-In a simple model leading up to the monolayer model, we have 11 cells along the x-axis. Each cell overlaps its neighbor by a radius length (R=5) at t=0 and then the model undergoes its normal tion (repulsion only, there's no cell-cell adhesion).
+In a simple model leading up to the monolayer model, we have 11 cells along the x-axis. 
+Each cell overlaps its neighbor by a radius length (R=5) at t=0 and then the model undergoes 
+its normal relaxation (repulsion only, there's no cell-cell adhesion).
 
 The time to reach 90% relaxed width will represent a cell cycle duration (when cell division would occur). However, based on early results, we eventually chose to use 5x this duration time.
 
@@ -94,4 +96,4 @@ The base version of PhysiCell used for this model was 1.14.2, but it also includ
 
 ## Funding
 
-National Science Foundation 2303695 and National Cancer Institute 1U24CA284156-01A1
+National Science Foundation 2303695, National Cancer Institute 1U24CA284156-01A1, and the Jayne Koskinas Ted Giovanis Foundation for Health and Policy.

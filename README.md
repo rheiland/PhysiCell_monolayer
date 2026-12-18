@@ -38,12 +38,6 @@ $ python analysis/plot_11cells_crop.py 887
 ```
 <img src="images/physicell_relax11.png" width=400/>
 
-<-- 
-- assuming we have similar results from the Chaste ABM framework:
-$ python analysis/plot_11cells_csv.py pc_plot_11cells.csv
-<img src="images/physicell_vs_chaste.png" width=500/>
--->
-
 <hr>
 Next, we added 5 additional cells to each end of the 11 cells, for a total of 21 cells, and compared the relaxation mechanics, of both the inner 11 cells and the outer 21, with other modeling frameworks.
 

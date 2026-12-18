@@ -1,6 +1,10 @@
 # Agent-based model of a growing monolayer using PhysiCell
 
-This repository provides a PhysiCell model and simulation results for a growing (2D) monolayer. This is one "reference model" in the [OpenVT](https://www.openvt.org/) project. This project has distinct, but related, sub-projects:
+This repository provides a PhysiCell model and simulation results for a growing (2D) monolayer. This is one "reference model" in the [OpenVT](https://www.openvt.org/) project. 
+
+General documentation for PhysiCell - installation and more is at [physicell.org](https://physicell.org/). Note that Python is not needed for the core PhysiCell; however, it (with additional modules) is needed to run the analysis scripts (and PhysiCell Studio, if you choose to use it).
+
+This monolayer project has distinct, but related, sub-projects:
 <ul>
   <li>11 overlapping, horizontally aligned cells, undergoing mechanical relaxation</li>
   <li>21 cells: 11+10 undergoing relaxation</li>
@@ -26,22 +30,22 @@ The time to reach 90% relaxed width will represent a cell cycle duration (when c
 $ make load PROJ=cells11_final
 $ make 
 $ project  
-or:
-$ pcstudio   # if you have an alias for PhysiCell Studio
 
-$ python analysis/plot_11cells_crop.py 88
+This will run the simulation and exit when the calibrated time is greater than 10.
+
+$ python analysis/plot_11cells_crop.py 887
 (generates pc_plot_11cells.csv)
 ```
 <img src="images/physicell_relax11.png" width=400/>
 
-```
+<-- 
 - assuming we have similar results from the Chaste ABM framework:
 $ python analysis/plot_11cells_csv.py pc_plot_11cells.csv
-```
 <img src="images/physicell_vs_chaste.png" width=500/>
+-->
 
 <hr>
-We also added 5 additional cells to each end of the 11 cells, for a total of 21 cells, and compared the relaxation mechanics, of both the inner 11 cells and the outer 21, with other modeling frameworks.
+Next, we added 5 additional cells to each end of the 11 cells, for a total of 21 cells, and compared the relaxation mechanics, of both the inner 11 cells and the outer 21, with other modeling frameworks.
 
 ```
 $ make load PROJ=cells21_final

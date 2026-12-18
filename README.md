@@ -1,6 +1,10 @@
 # Agent-based model of a growing monolayer using PhysiCell
 
-This repository provides a PhysiCell model and simulation results for a growing (2D) monolayer. This is one "reference model" in the [OpenVT](https://www.openvt.org/) project. This project has distinct, but related, sub-projects:
+This repository provides a PhysiCell model and simulation results for a growing (2D) monolayer. This is one "reference model" in the [OpenVT](https://www.openvt.org/) project. 
+
+General documentation for PhysiCell - installation and more is at [physicell.org](https://physicell.org/). Note that Python is not needed for the core PhysiCell; however, it (with additional modules) is needed to run the analysis scripts (and PhysiCell Studio, if you choose to use it).
+
+This monolayer project has distinct, but related, sub-projects:
 <ul>
   <li>11 overlapping, horizontally aligned cells, undergoing mechanical relaxation</li>
   <li>21 cells: 11+10 undergoing relaxation</li>
@@ -16,7 +20,9 @@ This repository provides a PhysiCell model and simulation results for a growing 
 
 ### 11 and 21 cells, simple relaxation
 
-In a simple model leading up to the monolayer model, we have 11 cells along the x-axis. Each cell overlaps its neighbor by a radius length (R=5) at t=0 and then the model undergoes its normal tion (repulsion only, there's no cell-cell adhesion).
+In a simple model leading up to the monolayer model, we have 11 cells along the x-axis. 
+Each cell overlaps its neighbor by a radius length (R=5) at t=0 and then the model undergoes 
+its normal relaxation (repulsion only, there's no cell-cell adhesion).
 
 The time to reach 90% relaxed width will represent a cell cycle duration (when cell division would occur). However, based on early results, we eventually chose to use 5x this duration time.
 
@@ -24,25 +30,23 @@ The time to reach 90% relaxed width will represent a cell cycle duration (when c
 $ make load PROJ=cells11_final
 $ make 
 $ project  
-or:
-$ pcstudio   # if you have an alias for PhysiCell Studio
 
-$ python analysis/plot_11cells_crop.py 88
+This will run the simulation and exit when the calibrated time is greater than 10.
+
+$ python analysis/plot_11cells_crop.py 887
 (generates pc_plot_11cells.csv)
 ```
 <img src="images/physicell_relax11.png" width=400/>
 
-```
-- assuming we have similar results from the Chaste ABM framework:
-$ python analysis/plot_11cells_csv.py pc_plot_11cells.csv
-```
-<img src="images/physicell_vs_chaste.png" width=500/>
-
 <hr>
-We also added 5 additional cells to each end of the 11 cells, for a total of 21 cells, and compared the relaxation mechanics, of both the inner 11 cells and the outer 21, with other modeling frameworks.
+Next, we added 5 additional cells to each end of the 11 cells, for a total of 21 cells, and compared the relaxation mechanics, of both the inner 11 cells and the outer 21, with other modeling frameworks.
 
 ```
-(base) M1P~/git/PhysiCell_monolayer$ python analysis/plot_21cells_crop.py 1440
+$ make load PROJ=cells21_final
+$ make 
+$ project  
+
+$ python analysis/plot_21cells_crop.py 1440
 (generates pc_plot_21cells_width.csv)
 ```
 <img src="images/physicell_relax21.png" width=400/>
@@ -52,6 +56,12 @@ We also added 5 additional cells to each end of the 11 cells, for a total of 21 
 <hr>
 
 ## Replicates for 1000 cells with no contact inhibition
+
+```
+$ make load PROJ=cells_1000_final
+$ make 
+$ project  
+```
 
 Terminology:
 * gamma - fraction of a cell's surface that is free (not overlapping with neighbor cells)
@@ -70,6 +80,12 @@ For this part of the project, we ran 100 replicates of a growing monolayer, with
 
 
 ## 10000 cells with contact inhibition
+
+```
+$ make load PROJ=cells_10K
+$ make 
+$ project  
+```
 
 <img src="images/zoom_10K_f_i_max_inhibition.png" width="500" />
 
@@ -90,8 +106,8 @@ beta_vals=  [0.0, 0.962, 0.980, 0.990, 0.993]
 
 ## PhysiCell version
 
-The base version of PhysiCell used for this model was 1.14.2, but it also included some modifications in pull requests, plus exposing a private variable in one class. 
+The base version of PhysiCell used for this model was 1.14.2, but it also included some modifications from pull requests. 
 
 ## Funding
 
-National Science Foundation 2303695 and National Cancer Institute 1U24CA284156-01A1
+National Science Foundation 2303695, National Cancer Institute 1U24CA284156-01A1, and the Jayne Koskinas Ted Giovanis Foundation for Health and Policy.
